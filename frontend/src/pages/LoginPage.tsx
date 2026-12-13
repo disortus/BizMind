@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Coffee, Store, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { BarChart3, Coffee, Store, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { api } from '../services/api';
 import { User } from '../types';
 
@@ -25,17 +25,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] flex flex-col justify-center items-center p-4 sm:p-6 py-8 sm:py-12 relative overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 -left-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -right-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <div className="min-h-screen bg-[#0B0F17] flex flex-col justify-center items-center p-4 sm:p-6 py-8 sm:py-12 relative">
       <div className="w-full max-w-4xl z-10 space-y-6 sm:space-y-8">
         {/* Brand */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2.5 sm:gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-xl shadow-emerald-500/20">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-slate-950 font-bold" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500 flex items-center justify-center">
+              <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6 text-slate-950" />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               BizMind

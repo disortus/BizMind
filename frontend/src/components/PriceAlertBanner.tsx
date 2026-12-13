@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, ArrowRight, TrendingUp, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowRight, TrendingUp, TrendingDown } from 'lucide-react';
 import { PriceComparison } from '../types';
 import { formatTenge, formatPercent } from '../utils/formatters';
 
@@ -92,18 +92,16 @@ export const PriceAlertBanner: React.FC<PriceAlertBannerProps> = ({
 
   // Savings opportunity card (when there is no price increase, but a better alternative exists)
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950/40 via-[#1E1B2E] to-teal-950/20 border border-emerald-500/30 p-4 sm:p-5 shadow-xl">
-      <div className="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-
+    <div className="relative overflow-hidden rounded-2xl bg-[#161F30] border border-emerald-500/30 p-4 sm:p-5">
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3 sm:gap-4">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
-            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
+            <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-              <span className="px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <span className="px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                <TrendingDown className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 Возможность оптимизации
               </span>
               <span className="text-[11px] sm:text-xs text-slate-400 truncate">Товар: {featuredComp.product_name}</span>

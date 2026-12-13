@@ -6,8 +6,6 @@ import {
   Users,
   AlertTriangle,
   ArrowRight,
-  ShoppingBag,
-  Sparkles,
   Layers,
   ChevronRight,
   PieChart as PieIcon,
@@ -114,8 +112,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ period, onNavigate
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5" />
                   Сценарий А: Первоначальное внедрение
                 </span>
                 <span className="text-xs text-slate-400">• Кофейня «Cafe Aroma»</span>
@@ -401,11 +399,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ period, onNavigate
         </div>
 
         {/* Potential Savings */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#161F30] to-[#12232E] border border-emerald-500/30 relative overflow-hidden group hover:border-emerald-500/50 transition">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#161F30] border border-emerald-500/30 relative overflow-hidden group hover:border-emerald-500/50 transition">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span className="text-emerald-300 font-medium">Потенциал оптимизации</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-300">
-              <Sparkles className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-300">
+              <TrendingDown className="w-4 h-4" />
             </div>
           </div>
           <div className="text-xl sm:text-2xl font-bold text-emerald-300 font-mono tracking-tight">
@@ -796,7 +794,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ period, onNavigate
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Layers className="w-4 h-4 text-emerald-400" />
                 Сценарии демонстрации
               </h3>
               <span className="text-[10px] text-slate-400 font-mono bg-[#0B0F17] px-2 py-0.5 rounded border border-[#243045]">

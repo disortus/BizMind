@@ -9,7 +9,7 @@ import {
   FileSpreadsheet,
   Coffee,
   Store,
-  Sparkles,
+  BarChart3,
   ChevronDown,
   Check,
   LogOut,
@@ -147,8 +147,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-4 border-b border-[#1E293B]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <Sparkles className="w-5 h-5 text-slate-950 font-bold" />
+              <div className="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center">
+                <BarChart3 className="w-5 h-5 text-slate-950" />
               </div>
               <div>
                 <div className="text-base font-bold tracking-tight text-white flex items-center gap-1.5">

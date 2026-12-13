@@ -8,7 +8,6 @@ import {
   Truck,
   Box,
   Calendar,
-  Sparkles,
   Info,
   ShieldCheck,
   Building2,
@@ -271,7 +270,7 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <Sparkles className="w-3 h-3 text-indigo-400" />
+                    <Building2 className="w-3 h-3 text-indigo-400" />
                     Из базы BizMind
                   </button>
                   <button
@@ -551,7 +550,7 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
                                   {/* Origin of Supplier Badge */}
                                   {isGlobalSupplier ? (
                                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
-                                      <Sparkles className="w-3 h-3 text-indigo-400" />
+                                      <Building2 className="w-3 h-3 text-indigo-400" />
                                       Из базы BizMind
                                     </span>
                                   ) : offer.supplier_source_type === 'imported' ? (
@@ -740,9 +739,9 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
       {activeTab === 'catalog' && (
         <div className="space-y-6">
           {/* Explanation Banner */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/40 to-slate-900/60 border border-indigo-500/30 flex items-start gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#161F30] border border-indigo-500/30 flex items-start gap-4">
             <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 shrink-0">
-              <Sparkles className="w-5 h-5" />
+              <Building2 className="w-5 h-5" />
             </div>
             <div className="space-y-1 text-xs">
               <h4 className="font-bold text-white text-sm">
@@ -791,7 +790,7 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
                     : 'bg-[#0B0F17] border border-[#243045] text-slate-400 hover:text-white'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <Building2 className="w-3.5 h-3.5 text-indigo-400" />
                 Из базы BizMind ({globalSuppliersCount})
               </button>
               <button
@@ -852,7 +851,7 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
                       <div className="flex items-center justify-between mb-3">
                         {isGlobal ? (
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-indigo-400" />
+                            <Building2 className="w-3 h-3 text-indigo-400" />
                             Из базы BizMind
                           </span>
                         ) : s.source_type === 'imported' ? (

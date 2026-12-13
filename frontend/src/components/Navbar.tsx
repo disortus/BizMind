@@ -4,7 +4,6 @@ import {
   Plus,
   RotateCcw,
   Bell,
-  Sparkles,
   Menu,
 } from 'lucide-react';
 import { cn } from '../utils/formatters';

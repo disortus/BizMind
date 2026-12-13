@@ -20,7 +20,6 @@ import {
   Eye,
   EyeOff,
   KeyRound,
-  Sparkles,
   Sliders,
 } from 'lucide-react';
 import { OrganizationSettings, User, ActivityLogItem, CreateUserData } from '../types';
