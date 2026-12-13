@@ -29,8 +29,19 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!description || !amount || parseFloat(amount) <= 0) {
-      setError('Заполните описание и укажите положительную сумму');
+    const trimmedDescription = description.trim();
+    const parsedAmount = Number(amount);
+
+    if (!transactionDate) {
+      setError('Укажите дату операции');
+      return;
+    }
+    if (trimmedDescription.length < 2) {
+      setError('Описание должно содержать минимум 2 символа');
+      return;
+    }
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || parsedAmount > 1_000_000_000) {
+      setError('Укажите корректную положительную сумму (до 1 000 000 000 ₸)');
       return;
     }
 
@@ -39,11 +50,13 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
     try {
       await api.createTransaction({
         transaction_date: transactionDate,
-        description,
+        description: trimmedDescription,
         category,
-        amount: parseFloat(amount),
+        amount: Math.round(parsedAmount * 100) / 100,
         transaction_type: transactionType,
       });
+      setDescription('');
+      setAmount('');
       onSuccess();
       onClose();
     } catch (err: any) {
@@ -122,6 +135,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               placeholder="Например: Закупка сиропов или оплата аренды"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              maxLength={200}
               className="w-full px-3 py-2 rounded-xl bg-[#0B0F17] border border-[#243045] text-white text-xs placeholder:text-slate-600 focus:outline-none focus:border-emerald-500"
               required
             />
@@ -149,6 +163,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
             <input
               type="number"
               placeholder="0.00"
+              min="0.01"
               step="any"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}

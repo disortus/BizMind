@@ -48,6 +48,7 @@ export const InventoryPage: React.FC = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
 
   const loadData = async () => {
     setLoading(true);
@@ -93,23 +94,35 @@ export const InventoryPage: React.FC = () => {
     setAdjustModalProduct(p);
     setActualStockInput(Number(p.current_stock));
     setAdjustReason('Плановая инвентаризация');
+    setModalError(null);
   };
 
   const handleSaveAdjust = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!adjustModalProduct) return;
+    const stockVal = Number(actualStockInput);
+    const reason = adjustReason.trim();
+    if (!Number.isFinite(stockVal) || stockVal < 0) {
+      setModalError('Фактический остаток не может быть отрицательным');
+      return;
+    }
+    if (reason.length < 2) {
+      setModalError('Укажите причину корректировки (минимум 2 символа)');
+      return;
+    }
     setIsSubmitting(true);
+    setModalError(null);
     try {
       const payload: StockAdjustmentData = {
         product_id: adjustModalProduct.id,
-        actual_stock: Number(actualStockInput),
-        reason: adjustReason,
+        actual_stock: stockVal,
+        reason,
       };
       await api.adjustStock(payload);
       setAdjustModalProduct(null);
       await loadData();
     } catch (err: any) {
-      alert(err.response?.data?.detail || 'Ошибка проведения инвентаризации');
+      setModalError(err.response?.data?.detail || 'Ошибка проведения инвентаризации');
     } finally {
       setIsSubmitting(false);
     }
@@ -119,23 +132,35 @@ export const InventoryPage: React.FC = () => {
     setWriteOffModalProduct(p);
     setWriteOffQtyInput(1);
     setWriteOffReason('Порча / истечение срока');
+    setModalError(null);
   };
 
   const handleSaveWriteOff = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!writeOffModalProduct) return;
+    const qty = Number(writeOffQtyInput);
+    const available = Number(writeOffModalProduct.current_stock);
+    if (!Number.isFinite(qty) || qty <= 0) {
+      setModalError('Укажите положительное количество для списания');
+      return;
+    }
+    if (qty > available) {
+      setModalError(`Нельзя списать больше текущего остатка (${available} ${writeOffModalProduct.unit})`);
+      return;
+    }
     setIsSubmitting(true);
+    setModalError(null);
     try {
       const payload: WriteOffData = {
         product_id: writeOffModalProduct.id,
-        quantity: Number(writeOffQtyInput),
+        quantity: qty,
         reason: writeOffReason,
       };
       await api.writeOffStock(payload);
       setWriteOffModalProduct(null);
       await loadData();
     } catch (err: any) {
-      alert(err.response?.data?.detail || 'Ошибка списания');
+      setModalError(err.response?.data?.detail || 'Ошибка списания');
     } finally {
       setIsSubmitting(false);
     }
@@ -143,16 +168,36 @@ export const InventoryPage: React.FC = () => {
 
   const handleCreateProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    const name = newProdName.trim();
+    const category = newProdCategory.trim();
+    const unit = newProdUnit.trim();
+    const stock = Number(newProdStock);
+    const minStock = Number(newProdMinStock);
+
+    if (name.length < 2) {
+      setModalError('Наименование товара должно содержать минимум 2 символа');
+      return;
+    }
+    if (!category || !unit) {
+      setModalError('Укажите категорию и единицу измерения товара');
+      return;
+    }
+    if (!Number.isFinite(stock) || stock < 0 || !Number.isFinite(minStock) || minStock < 0) {
+      setModalError('Остаток и неснижаемый минимум не могут быть отрицательными');
+      return;
+    }
+
     setIsSubmitting(true);
+    setModalError(null);
     try {
       await api.createProduct({
-        name: newProdName,
-        category: newProdCategory,
-        unit: newProdUnit,
-        sku: newProdSku || undefined,
-        current_stock: Number(newProdStock) || 0,
-        minimum_stock: Number(newProdMinStock) || 0,
-        description: newProdDescription || undefined,
+        name,
+        category,
+        unit,
+        sku: newProdSku.trim() || undefined,
+        current_stock: stock,
+        minimum_stock: minStock,
+        description: newProdDescription.trim() || undefined,
       });
       setIsAddProductModalOpen(false);
       setNewProdName('');
@@ -160,7 +205,7 @@ export const InventoryPage: React.FC = () => {
       setNewProdDescription('');
       await loadData();
     } catch (err: any) {
-      alert(err.response?.data?.detail || 'Ошибка создания товара');
+      setModalError(err.response?.data?.detail || 'Ошибка создания товара');
     } finally {
       setIsSubmitting(false);
     }
@@ -229,7 +274,10 @@ export const InventoryPage: React.FC = () => {
             <span>CSV</span>
           </a>
           <button
-            onClick={() => setIsAddProductModalOpen(true)}
+            onClick={() => {
+              setModalError(null);
+              setIsAddProductModalOpen(true);
+            }}
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md transition"
           >
             <PackagePlus className="w-4 h-4" />
@@ -503,9 +551,14 @@ export const InventoryPage: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveAdjust} className="space-y-4 text-xs">
+              {modalError && (
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                  {modalError}
+                </div>
+              )}
               <div>
                 <label className="block text-slate-400 mb-1">
-                  Фактический фактический остаток ({adjustModalProduct.unit}) *
+                  Фактический остаток ({adjustModalProduct.unit}) *
                 </label>
                 <input
                   type="number"
@@ -573,6 +626,11 @@ export const InventoryPage: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveWriteOff} className="space-y-4 text-xs">
+              {modalError && (
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                  {modalError}
+                </div>
+              )}
               <div>
                 <label className="block text-slate-400 mb-1">
                   Количество к списанию ({writeOffModalProduct.unit}) *
@@ -645,6 +703,11 @@ export const InventoryPage: React.FC = () => {
             </div>
 
             <form onSubmit={handleCreateProduct} className="space-y-3 text-xs">
+              {modalError && (
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                  {modalError}
+                </div>
+              )}
               <div>
                 <label className="block text-slate-400 mb-1">Наименование товара *</label>
                 <input
