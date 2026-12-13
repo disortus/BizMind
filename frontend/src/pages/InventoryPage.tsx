@@ -535,8 +535,8 @@ export const InventoryPage: React.FC = () => {
 
       {/* Adjust Modal */}
       {adjustModalProduct && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-md p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-md p-5 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#243045] pb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <RotateCcw className="w-4 h-4 text-cyan-400" />
@@ -610,8 +610,8 @@ export const InventoryPage: React.FC = () => {
 
       {/* Write-off Modal */}
       {writeOffModalProduct && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-md p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-md p-5 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#243045] pb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <TrendingDown className="w-4 h-4 text-rose-400" />
@@ -687,8 +687,8 @@ export const InventoryPage: React.FC = () => {
 
       {/* Add Product Modal */}
       {isAddProductModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-lg p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-[#161F30] border border-[#243045] rounded-2xl w-full max-w-lg p-5 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#243045] pb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <PackagePlus className="w-4 h-4 text-emerald-400" />
@@ -720,7 +720,7 @@ export const InventoryPage: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-400 mb-1">Категория *</label>
                   <input

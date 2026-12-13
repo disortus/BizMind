@@ -764,7 +764,7 @@ export const ReportBuilderPage: React.FC<ReportBuilderPageProps> = ({ onNavigate
 
               <div className="space-y-1.5">
                 <label className="text-slate-300 font-semibold">Тип отчёта</label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {Object.entries(REPORT_TYPE_LABELS).map(([key, item]) => {
                     const Icon = item.icon;
                     const isSel = formReportType === key;

@@ -251,7 +251,7 @@ export const ComparisonPage: React.FC<ComparisonPageProps> = ({
                 </div>
 
                 {/* Offer Origin Filter Toggle */}
-                <div className="flex items-center gap-1.5 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="text-[11px] text-slate-400 mr-1 hidden sm:inline">Источник предложений:</span>
                   <button
                     onClick={() => setOfferOriginFilter('all')}
