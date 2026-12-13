@@ -162,9 +162,24 @@ export const ReportBuilderPage: React.FC<ReportBuilderPageProps> = ({ onNavigate
   };
 
   const handleSaveTemplate = async () => {
-    if (!formTitle.trim()) {
-      setSaveError('Пожалуйста, укажите название шаблона');
+    const trimmedTitle = formTitle.trim();
+    if (trimmedTitle.length < 2) {
+      setSaveError('Название шаблона должно содержать минимум 2 символа');
       return;
+    }
+    if (formSections.length === 0) {
+      setSaveError('Выберите хотя бы один раздел отчёта');
+      return;
+    }
+    if (formPeriod === 'custom') {
+      if (!formStartDate || !formEndDate) {
+        setSaveError('Укажите начальную и конечную даты произвольного периода');
+        return;
+      }
+      if (formStartDate > formEndDate) {
+        setSaveError('Дата начала периода не может быть позже даты окончания');
+        return;
+      }
     }
 
     setSaving(true);
